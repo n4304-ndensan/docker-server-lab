@@ -1,0 +1,24 @@
+services:
+  ftp-service:
+    build:
+      context: ./fileserver/ftp
+    container_name: ftp-service
+    ports:
+      - "2121:21"     # 制御用
+      - "2020:20"     # Active用
+      - "21000-21010:21000-21010"  # Passive用
+
+  sftp-scp-service:
+    build:
+      context: ./fileserver/sftp_scp
+    container_name: sftp-scp-service
+    ports:
+      - "2222:22"
+
+  smb-service:
+    build:
+      context: ./fileserver/smb
+    container_name: smb-service
+    ports:
+      - "1445:445"
+      - "1139:139"
